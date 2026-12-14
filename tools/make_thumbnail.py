@@ -530,54 +530,55 @@ def _layout_versus(img, line1, line2, kind, tag=None):
     return img
 
 
-def _layout_timeline(img, line1, line2, kind, big=None, steps=None, tag=None, theme="navy"):
-    """型K：実務解説用。写真全面＋左から濃くなる色面＋大見出し＋強調語（big）＋下部に3段の工程（steps）。"""
-    base, acc = THEMES.get(theme, THEMES["navy"])
-    mask = Image.new("L", (W, 1), 0)
-    for x in range(W):
-        t = x / W
-        mask.putpixel((x, 0), int(238 if t < .42 else max(70, 238 - (t - .42) * 420)))
-    mask = mask.resize((W, H))
-    col = Image.new("RGBA", (W, H), base + (255,)); col.putalpha(mask)
-    img = Image.alpha_composite(img, col)
-    band_h = 196
-    band = Image.new("RGBA", (W, band_h), (8, 14, 30, 225))
-    img.alpha_composite(band, (0, H - band_h))
+def _layout_timeline(photo_img, line1, line2, kind, big=None, steps=None, tag=None, theme="navy", focus_y=0.5):
+    """型K：実務解説用（紙面風）。左に紙色の地と濃紺の見出し・強調語（big）、右に加工しない写真、下に3段の工程（steps）。
+    影・グラデーション・半透明を使わず、平らな色面と細い線だけで組む。"""
+    base, _ = THEMES.get(theme, THEMES["navy"])
+    img = Image.new("RGBA", (W, H), PAPER + (255,))
+    band_h = 188
+    pw = 560
+    ph_img = cover(photo_img, W - pw, H - band_h, focus_y).convert("RGBA")
+    img.alpha_composite(ph_img, (pw, 0))
     d = ImageDraw.Draw(img)
-    lx = 64
-    _pill(d, lx, 44, tag or "M&A PRACTICE", acc, fg=base, size=24)
-    f1, l1 = _wrap_font(d, line1, fblack, 640, 70, 48, 2)
-    y = 118
+    lx, max_w = 60, pw - 60 - 40
+    d.rectangle((lx, 62, lx + 44, 67), fill=RED)
+    d.text((lx + 58, 64), tag or "M&A実務", font=font(26), fill=RED, anchor="lm")
+    f1, l1 = _wrap_font(d, line1, fblack, max_w, 62, 44, 2)
+    y = 104
     for ln in l1:
-        d.text((lx, y), ln, font=f1, fill="white", **SHADOW); y += int(f1.size * 1.18)
-    y += 6
+        d.text((lx, y), ln, font=f1, fill=base); y += int(f1.size * 1.2)
+    y += 18
+    d.line((lx, y, pw - 40, y), fill=(200, 196, 186), width=2)
+    y += 22
     if big:
         pre, _, post = line2.partition("{big}")
-        fs, fb = fblack(42), fblack(124)
-        x = lx
+        fs = fblack(36)
         if pre:
-            d.text((x, y + 124 - 46), pre, font=fs, fill="white", **SHADOW); x += d.textlength(pre, font=fs) + 8
-        d.text((x, y - 6), big, font=fb, fill=acc, **SHADOW); x += d.textlength(big, font=fb) + 8
+            d.text((lx, y), pre, font=fs, fill=base); y += 46
+        fb = fblack(112)
+        while d.textlength(big, font=fb) + 14 + d.textlength(post, font=fs) > max_w and fb.size > 70:
+            fb = fblack(fb.size - 4)
+        d.text((lx, y - 10), big, font=fb, fill=RED)
+        bx = lx + d.textlength(big, font=fb) + 14
         if post:
-            d.text((x, y + 124 - 46), post, font=fs, fill="white", **SHADOW)
+            d.text((bx, y + fb.size - 48), post, font=fs, fill=base)
     else:
-        d.text((lx, y), line2, font=fit_font(d, line2, 640, 44, 30), fill=acc)
+        d.text((lx, y), line2, font=fit_font(d, line2, max_w, 40, 28), fill=base)
+    by = H - band_h
+    d.rectangle((0, by, W, H), fill=base)
     steps = steps or []
     if steps:
-        n = len(steps); top = H - band_h + 24
-        seg = (W - 2*lx) / n
-        cy = top + 14
-        d.line((lx + 14, cy, lx + seg*(n-1) + 14, cy), fill=acc, width=4)
+        n = len(steps); seg = (W - 2*lx) / n; cy = by + 40
+        d.line((lx + 10, cy, lx + seg*(n-1) + 10, cy), fill=(255, 255, 255), width=2)
         for i, st in enumerate(steps):
             x = lx + seg*i
-            d.ellipse((x, cy - 14, x + 28, cy + 14), fill=acc, outline="white", width=3)
+            d.ellipse((x, cy - 10, x + 20, cy + 10), fill=RED if i == 0 else base, outline="white", width=3)
             head, _, sub = st.partition("|")
-            d.text((x, cy + 30), head, font=fblack(36), fill="white")
-            fsub = fit_font(d, sub, seg - 24, 28, min_size=20)
-            d.text((x, cy + 84), sub, font=fsub, fill=(214, 222, 236))
+            d.text((x, cy + 26), head, font=fblack(34), fill="white")
+            fsub = fit_font(d, sub, seg - 24, 27, min_size=20)
+            d.text((x, cy + 78), sub, font=fsub, fill=(205, 214, 230))
     _logo(img, None)
     return img
-
 
 def build(photo, line1, line2, kind, out, logo=None, focus_y=0.5, layout="band", tag=None, big=None, theme=None, steps=None):
     """focus_y: 写真の縦の切り出し位置（0=上端, 1=下端）。
@@ -601,7 +602,7 @@ def build(photo, line1, line2, kind, out, logo=None, focus_y=0.5, layout="band",
     elif layout == "diagonal":
         img = _layout_diagonal(src, line1, line2, kind, theme or "green", focus_y)
     elif layout == "timeline":
-        img = _layout_timeline(img, line1, line2, kind, big, steps, tag, theme or "navy")
+        img = _layout_timeline(src, line1, line2, kind, big, steps, tag, theme or "navy", focus_y)
     elif layout == "versus":
         img = _layout_versus(img, line1, line2, kind, tag)
     else:

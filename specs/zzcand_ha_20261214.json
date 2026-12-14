@@ -1,0 +1,17 @@
+{
+ "line1": "ベトナム水処理市場\n高級ホテルの実態",
+ "line2": "日本企業に{big}の商機",
+ "big": "4つ",
+ "steps": [
+  "生活用水|館内での再ろ過",
+  "プール水|薬剤濃度を手動で調整",
+  "冷却水|薬品を月ごとに交互使用"
+ ],
+ "icon": "research",
+ "layout": "timeline",
+ "tag": "市場レポート",
+ "theme": "navy",
+ "focus_y": 0.5,
+ "slug": "zzcand_ha_20261214",
+ "photo_url": "https://images.unsplash.com/photo-1534612899740-55c821a90129?fit=max&fm=jpg&q=85&w=1600"
+}
