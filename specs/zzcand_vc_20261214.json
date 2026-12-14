@@ -1,0 +1,18 @@
+{
+ "line1": "ベトナムM&A後の\n統合実務（PMI）",
+ "line2": "最初の{big}で決めること",
+ "big": "100日",
+ "steps": [
+  "調印前|引き継ぎ表・決裁権限",
+  "完了〜30日|署名権・資金繰り",
+  "31〜100日|報告様式・人事統合"
+ ],
+ "icon": "factory",
+ "layout": "timeline",
+ "tag": "M&A実務",
+ "theme": "navy",
+ "focus_y": 0.5,
+ "slug": "zzcand_vc_20261214",
+ "photo_url": "https://images.unsplash.com/photo-1789482679506-bd6adb4148f0?fit=max&fm=jpg&q=85&w=1600",
+ "credit": "Photo by Sam Moghadam on Unsplash"
+}
