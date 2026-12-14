@@ -115,7 +115,7 @@ def vn_flag_corner(img, band_top, band_h):
     d.polygon(pts, fill=(255, 221, 0))
 
 
-LAYOUTS = ["magazine", "diagonal", "panel", "box", "gradient", "band", "topstrip", "bignum", "versus"]
+LAYOUTS = ["magazine", "diagonal", "panel", "box", "gradient", "band", "topstrip", "bignum", "versus", "timeline"]
 NAVY = (24, 46, 92)
 RED = (218, 37, 29)
 YELLOW = (255, 221, 0)
@@ -530,10 +530,59 @@ def _layout_versus(img, line1, line2, kind, tag=None):
     return img
 
 
-def build(photo, line1, line2, kind, out, logo=None, focus_y=0.5, layout="band", tag=None, big=None, theme=None):
+def _layout_timeline(img, line1, line2, kind, big=None, steps=None, tag=None, theme="navy"):
+    """型K：実務解説用。写真全面＋左から濃くなる色面＋大見出し＋強調語（big）＋下部に3段の工程（steps）。"""
+    base, acc = THEMES.get(theme, THEMES["navy"])
+    mask = Image.new("L", (W, 1), 0)
+    for x in range(W):
+        t = x / W
+        mask.putpixel((x, 0), int(238 if t < .42 else max(70, 238 - (t - .42) * 420)))
+    mask = mask.resize((W, H))
+    col = Image.new("RGBA", (W, H), base + (255,)); col.putalpha(mask)
+    img = Image.alpha_composite(img, col)
+    band_h = 196
+    band = Image.new("RGBA", (W, band_h), (8, 14, 30, 225))
+    img.alpha_composite(band, (0, H - band_h))
+    d = ImageDraw.Draw(img)
+    lx = 64
+    _pill(d, lx, 44, tag or "M&A PRACTICE", acc, fg=base, size=24)
+    f1, l1 = _wrap_font(d, line1, fblack, 640, 70, 48, 2)
+    y = 118
+    for ln in l1:
+        d.text((lx, y), ln, font=f1, fill="white", **SHADOW); y += int(f1.size * 1.18)
+    y += 6
+    if big:
+        pre, _, post = line2.partition("{big}")
+        fs, fb = fblack(42), fblack(124)
+        x = lx
+        if pre:
+            d.text((x, y + 124 - 46), pre, font=fs, fill="white", **SHADOW); x += d.textlength(pre, font=fs) + 8
+        d.text((x, y - 6), big, font=fb, fill=acc, **SHADOW); x += d.textlength(big, font=fb) + 8
+        if post:
+            d.text((x, y + 124 - 46), post, font=fs, fill="white", **SHADOW)
+    else:
+        d.text((lx, y), line2, font=fit_font(d, line2, 640, 44, 30), fill=acc)
+    steps = steps or []
+    if steps:
+        n = len(steps); top = H - band_h + 24
+        seg = (W - 2*lx) / n
+        cy = top + 14
+        d.line((lx + 14, cy, lx + seg*(n-1) + 14, cy), fill=acc, width=4)
+        for i, st in enumerate(steps):
+            x = lx + seg*i
+            d.ellipse((x, cy - 14, x + 28, cy + 14), fill=acc, outline="white", width=3)
+            head, _, sub = st.partition("|")
+            d.text((x, cy + 30), head, font=fblack(36), fill="white")
+            fsub = fit_font(d, sub, seg - 24, 28, min_size=20)
+            d.text((x, cy + 84), sub, font=fsub, fill=(214, 222, 236))
+    _logo(img, None)
+    return img
+
+
+def build(photo, line1, line2, kind, out, logo=None, focus_y=0.5, layout="band", tag=None, big=None, theme=None, steps=None):
     """focus_y: 写真の縦の切り出し位置（0=上端, 1=下端）。
     layout: band / panel / box / gradient（写真全面系）、magazine / bignum / topstrip / diagonal（構成を変えた型）"""
-    if layout not in ("panel", "magazine", "bignum", "diagonal", "topstrip"):
+    if layout not in ("panel", "magazine", "bignum", "diagonal", "topstrip", "timeline"):
         line1, line2 = line1.replace("\n", ""), line2.replace("\n", "")
     src = Image.open(photo).convert("RGB")
     img = cover(src, W, H, focus_y).convert("RGBA")
@@ -551,6 +600,8 @@ def build(photo, line1, line2, kind, out, logo=None, focus_y=0.5, layout="band",
         img = _layout_topstrip(src, line1, line2, kind, tag, focus_y)
     elif layout == "diagonal":
         img = _layout_diagonal(src, line1, line2, kind, theme or "green", focus_y)
+    elif layout == "timeline":
+        img = _layout_timeline(img, line1, line2, kind, big, steps, tag, theme or "navy")
     elif layout == "versus":
         img = _layout_versus(img, line1, line2, kind, tag)
     else:

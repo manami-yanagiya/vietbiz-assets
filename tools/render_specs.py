@@ -47,5 +47,5 @@ for i, p in enumerate(paths):
         open(src, "wb").write(urllib.request.urlopen(req, timeout=60).read())
     theme = s.get("theme") or THEME_ROTATION[(len(used) + int(day[-1]) if day.isdigit() else i) % len(THEME_ROTATION)]
     build(src, s["line1"], s["line2"], s.get("icon", "research"), out,
-          focus_y=s.get("focus_y", 0.5), layout=layout, tag=s.get("tag"), big=s.get("big"), theme=theme)
+          focus_y=s.get("focus_y", 0.5), layout=layout, tag=s.get("tag"), big=s.get("big"), theme=theme, steps=s.get("steps"))
     print("rendered", out, layout, theme)
