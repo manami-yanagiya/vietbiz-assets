@@ -8,7 +8,7 @@
   "冷却水|薬品を月ごとに交互使用"
  ],
  "icon": "research",
- "layout": "timeline",
+ "layout": "card",
  "tag": "市場レポート",
  "theme": "navy",
  "focus_y": 0.5,

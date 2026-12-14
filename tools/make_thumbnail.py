@@ -115,7 +115,7 @@ def vn_flag_corner(img, band_top, band_h):
     d.polygon(pts, fill=(255, 221, 0))
 
 
-LAYOUTS = ["magazine", "diagonal", "panel", "box", "gradient", "band", "topstrip", "bignum", "versus", "timeline"]
+LAYOUTS = ["magazine", "diagonal", "panel", "box", "gradient", "band", "topstrip", "bignum", "versus", "timeline", "card"]
 NAVY = (24, 46, 92)
 RED = (218, 37, 29)
 YELLOW = (255, 221, 0)
@@ -580,10 +580,53 @@ def _layout_timeline(photo_img, line1, line2, kind, big=None, steps=None, tag=No
     _logo(img, None)
     return img
 
+def _layout_card(photo_img, line1, line2, kind, big=None, steps=None, tag=None, theme="navy", focus_y=0.5):
+    """型L：写真を全面に加工せず使い、左下に紙色のカードを重ねる（紙面風）。
+    カードにラベル・見出し・強調語（big）・キーワードの枠（steps の「|」より前）を置く。影や半透明は使わない。"""
+    base, _ = THEMES.get(theme, THEMES["navy"])
+    img = cover(photo_img, W, H, focus_y).convert("RGBA")
+    d = ImageDraw.Draw(img)
+    cx0, cw = 56, 580
+    pad, max_w = 44, 580 - 88
+    f1, l1 = _wrap_font(d, line1, fblack, max_w, 56, 40, 2)
+    fs, fb = fblack(34), fblack(104)
+    pre, _, post = line2.partition("{big}")
+    words = [st.partition("|")[0] for st in (steps or [])]
+    ch = 34 + 40 + len(l1)*int(f1.size*1.2) + 22 + 24 + (44 if pre else 0) + fb.size + (24 + 46 if words else 0) + 40
+    cy0 = H - 56 - ch
+    d.rectangle((cx0, cy0, cx0 + cw, H - 56), fill=PAPER + (255,))
+    d.rectangle((cx0, cy0, cx0 + cw, cy0 + 8), fill=base)
+    x = cx0 + pad; y = cy0 + 34
+    d.rectangle((x, y + 14, x + 40, y + 19), fill=RED)
+    d.text((x + 54, y + 16), tag or "REPORT", font=font(24), fill=RED, anchor="lm")
+    y += 40
+    for ln in l1:
+        d.text((x, y), ln, font=f1, fill=base); y += int(f1.size*1.2)
+    y += 22
+    d.line((x, y, cx0 + cw - pad, y), fill=(200, 196, 186), width=2); y += 24
+    if pre:
+        d.text((x, y), pre, font=fs, fill=base); y += 44
+    if big:
+        d.text((x, y - 8), big, font=fb, fill=RED)
+        bx = x + d.textlength(big, font=fb) + 14
+        if post:
+            d.text((bx, y + fb.size - 46), post, font=fs, fill=base)
+    y += fb.size + 24
+    if words:
+        cf = font(26); wx = x
+        for w_ in words:
+            tw = d.textlength(w_, font=cf)
+            d.rectangle((wx, y, wx + tw + 32, y + 46), outline=base, width=2)
+            d.text((wx + 16, y + 23), w_, font=cf, fill=base, anchor="lm")
+            wx += tw + 32 + 12
+    _logo(img, None)
+    return img
+
+
 def build(photo, line1, line2, kind, out, logo=None, focus_y=0.5, layout="band", tag=None, big=None, theme=None, steps=None):
     """focus_y: 写真の縦の切り出し位置（0=上端, 1=下端）。
     layout: band / panel / box / gradient（写真全面系）、magazine / bignum / topstrip / diagonal（構成を変えた型）"""
-    if layout not in ("panel", "magazine", "bignum", "diagonal", "topstrip", "timeline"):
+    if layout not in ("panel", "magazine", "bignum", "diagonal", "topstrip", "timeline", "card"):
         line1, line2 = line1.replace("\n", ""), line2.replace("\n", "")
     src = Image.open(photo).convert("RGB")
     img = cover(src, W, H, focus_y).convert("RGBA")
@@ -601,6 +644,8 @@ def build(photo, line1, line2, kind, out, logo=None, focus_y=0.5, layout="band",
         img = _layout_topstrip(src, line1, line2, kind, tag, focus_y)
     elif layout == "diagonal":
         img = _layout_diagonal(src, line1, line2, kind, theme or "green", focus_y)
+    elif layout == "card":
+        img = _layout_card(src, line1, line2, kind, big, steps, tag, theme or "navy", focus_y)
     elif layout == "timeline":
         img = _layout_timeline(src, line1, line2, kind, big, steps, tag, theme or "navy", focus_y)
     elif layout == "versus":
