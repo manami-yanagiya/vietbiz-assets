@@ -115,7 +115,7 @@ def vn_flag_corner(img, band_top, band_h):
     d.polygon(pts, fill=(255, 221, 0))
 
 
-LAYOUTS = ["magazine", "diagonal", "panel", "box", "gradient", "band", "topstrip", "bignum"]
+LAYOUTS = ["magazine", "diagonal", "panel", "box", "gradient", "band", "topstrip", "bignum", "versus"]
 NAVY = (24, 46, 92)
 RED = (218, 37, 29)
 YELLOW = (255, 221, 0)
@@ -470,6 +470,66 @@ def _layout_diagonal(photo_img, line1, line2, kind, theme="green", focus_y=0.5):
     return img
 
 
+def _flag_us(w, h):
+    """米国旗（簡略化せず縞13本・カントンに星50個）。"""
+    f = Image.new("RGB", (w, h), "white"); d = ImageDraw.Draw(f)
+    sh = h / 13
+    for i in range(0, 13, 2):
+        d.rectangle((0, round(i*sh), w, round((i+1)*sh) - 1), fill=(178, 34, 52))
+    cw, ch = int(w*.40), round(7*sh)
+    d.rectangle((0, 0, cw, ch), fill=(60, 59, 110))
+    r = max(2, h // 60)
+    for row in range(9):
+        cols = 6 if row % 2 == 0 else 5
+        for c in range(cols):
+            x = cw * ((c*2 + (1 if row % 2 == 0 else 2)) / 12)
+            y = ch * ((row + 1) / 10)
+            _star(d, x, y, r*1.6, fill="white")
+    return f
+
+
+def _flag_vn(w, h):
+    f = Image.new("RGB", (w, h), (218, 37, 29)); d = ImageDraw.Draw(f)
+    _star(d, w/2, h/2 + h*.02, h*.30, fill=YELLOW)
+    return f
+
+
+def _layout_versus(img, line1, line2, kind, tag=None):
+    """型J：二国間ニュース用。写真全面＋下部の濃いグラデーション＋米国旗×ベトナム国旗＋大見出し。"""
+    grad = Image.new("L", (1, H), 0)
+    for y in range(H):
+        t = max(0.0, (y/H - .18)/.82)
+        grad.putpixel((0, y), int(248*(t**1.1)))
+    grad = grad.resize((W, H))
+    dark = Image.new("RGBA", (W, H), (8, 14, 30, 255)); dark.putalpha(grad)
+    img = Image.alpha_composite(img, dark)
+    d = ImageDraw.Draw(img)
+    px, max_w = 64, W - 128
+    f1, l1 = _wrap_font(d, line1, fblack, max_w, 84, 56, 1)
+    f2 = fit_font(d, line2, max_w, 42, min_size=30)
+    y2 = H - 60 - f2.size
+    y1 = y2 - 22 - f1.size
+    fh = 84; fy = int(y1 - 34 - fh)
+    lf = fblack(50)
+    us = _flag_us(int(fh*1.9), fh); vn = _flag_vn(int(fh*1.5), fh)
+    x = px
+    for fl, name in ((us, "米国"), (None, "×"), (vn, "ベトナム")):
+        if fl is None:
+            d.text((x + 6, fy + fh/2), name, font=fblack(56), fill=(255, 210, 80), anchor="lm")
+            x += 6 + d.textlength(name, font=fblack(56)) + 26; continue
+        d.rectangle((x - 3, fy - 3, x + fl.width + 2, fy + fh + 2), fill="white")
+        img.paste(fl, (int(x), int(fy)))
+        x += fl.width + 18
+        d.text((x, fy + fh/2), name, font=lf, fill="white", anchor="lm", **SHADOW)
+        x += d.textlength(name, font=lf) + 26
+    tagtxt = tag or "NEWS"
+    _pill(d, px, fy - 30 - 48, tagtxt, RED)
+    d.text((px, y1), l1[0], font=f1, fill="white", **SHADOW)
+    d.text((px, y2), line2, font=f2, fill=(232, 236, 244), **SHADOW)
+    _logo(img, None)
+    return img
+
+
 def build(photo, line1, line2, kind, out, logo=None, focus_y=0.5, layout="band", tag=None, big=None, theme=None):
     """focus_y: 写真の縦の切り出し位置（0=上端, 1=下端）。
     layout: band / panel / box / gradient（写真全面系）、magazine / bignum / topstrip / diagonal（構成を変えた型）"""
@@ -491,6 +551,8 @@ def build(photo, line1, line2, kind, out, logo=None, focus_y=0.5, layout="band",
         img = _layout_topstrip(src, line1, line2, kind, tag, focus_y)
     elif layout == "diagonal":
         img = _layout_diagonal(src, line1, line2, kind, theme or "green", focus_y)
+    elif layout == "versus":
+        img = _layout_versus(img, line1, line2, kind, tag)
     else:
         img = _layout_band(img, line1, line2, kind)
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
