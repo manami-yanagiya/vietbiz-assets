@@ -58,15 +58,15 @@
   },
   {
    "title": "ベトナム財閥（コングロマリット）と日系企業の提携",
-   "status": null,
-   "post_id": null,
-   "date": null
+   "status": "draft",
+   "post_id": 87146,
+   "date": "2026-12-15"
   },
   {
    "title": "ベトナムのEC市場｜主要プラットフォームと参入方法",
-   "status": null,
-   "post_id": null,
-   "date": null
+   "status": "draft",
+   "post_id": 87148,
+   "date": "2026-12-15"
   },
   {
    "title": "ベトナムのコンビニ・ミニスーパー市場",
@@ -208,6 +208,12 @@
    "post_id": 86901,
    "source_url": "https://finance.yahoo.com/economy/policy/articles/vietnam-cut-tariffs-us-industrial-155723576.html",
    "status": "published"
+  },
+  {
+   "date": "2026-12-15",
+   "title": "ベトナム春季見本市｜2028年からの年次化案を策定へ",
+   "post_id": 87150,
+   "source_url": "https://cms.baochinhphu.vn/xay-dung-de-an-to-chuc-hoi-cho-mua-xuan-thuong-nien-10226121416544164.htm"
   }
  ]
 }
