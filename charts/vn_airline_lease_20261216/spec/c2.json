@@ -1,0 +1,17 @@
+{
+  "type": "bar",
+  "title": "リース会社別の機数（計19機）",
+  "unit": "機",
+  "labels": [
+    "SMBC Aviation\nCapital",
+    "Phoenix Aviation\nCapital",
+    "Avolon"
+  ],
+  "values": [
+    10,
+    5,
+    4
+  ],
+  "highlight": 0,
+  "note": "出所：Tuoi Tre（2026年7月23日）を基にONE-VALUE作成"
+}

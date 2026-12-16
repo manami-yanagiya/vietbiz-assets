@@ -1,10 +1,13 @@
 {
-  "slug": "vn_meta_sme_ai_20261216",
-  "photo_url": "https://images.unsplash.com/photo-1753086499017-d45bc0de3dcc?fm=jpg&q=85&w=1600",
-  "line1": "米越のAI協力",
-  "line2": "中小企業にどう届くか",
-  "layout": "panel",
-  "focus_y": 0.5,
-  "icon": "news",
-  "credit": "Photo by Emma Zhang on Unsplash"
+ "slug": "vn_meta_sme_ai_20261216",
+ "photo_url": "https://images.unsplash.com/photo-1598790193169-5841a2d75d04?fm=jpg&q=85&w=1600",
+ "focus_y": 0.5,
+ "line1": "米越のAI協力",
+ "line2": "中小企業にどう届くか",
+ "icon": "news",
+ "layout": "magazine",
+ "theme": "teal",
+ "tag": "NEWS",
+ "credit": "Photo by Hieu Tran on Unsplash",
+ "force": true
 }
