@@ -1,0 +1,19 @@
+{
+ "icon": "globe",
+ "tag": "NEWS",
+ "focus_y": 0.55,
+ "force": true,
+ "layout": "card",
+ "theme": "navy",
+ "photo_url": "https://images.unsplash.com/photo-1705253920175-8df4e2408113?fm=jpg&q=85&w=1600",
+ "credit": "Photo by Etienne Girardet on Unsplash",
+ "line1": "米越のAI協力",
+ "line2": "Metaが{big}の覚書",
+ "big": "2つ",
+ "steps": [
+  "科学技術省|行政のAI活用・データ整備",
+  "中小企業協会|販促・販路開拓の支援",
+  "次の焦点|年次の行動計画"
+ ],
+ "slug": "zzcand_ma_20261216"
+}
