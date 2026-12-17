@@ -1,0 +1,17 @@
+{
+ "type": "bar",
+ "title": "外資系コンビニ3社の店舗数見通し",
+ "unit": "単位：店（2026年の予測値）",
+ "labels": [
+  "GS25",
+  "FamilyMart",
+  "7-Eleven"
+ ],
+ "values": [
+  318,
+  172,
+  148
+ ],
+ "highlight": 0,
+ "note": "前年比 GS25 約35%増／FamilyMart 約23%増。出所：Q&Me（The Investor報道）を基にONE-VALUE作成"
+}
