@@ -60,7 +60,9 @@ def cover(img, w, h, fy=0.5):
 
 def bgphoto(spec, w=W, h=H):
     if not spec.get("bg"): return None
-    return cover(Image.open(os.path.join(ROOT, spec["bg"])).convert("RGB"), w, h, spec.get("focus_y", 0.5))
+    im = Image.open(os.path.join(ROOT, spec["bg"])).convert("RGB")
+    if spec.get("mirror"): im = im.transpose(Image.FLIP_LEFT_RIGHT)
+    return cover(im, w, h, spec.get("focus_y", 0.5))
 
 
 def tint(spec, w, h, color, alpha, bright=0.75, sat=0.55, fy=None):
@@ -311,10 +313,6 @@ def stripe(spec):
 def gradient(spec):
     img = tint(spec, W, H, (0, 70, 170), 50, 0.85, 0.7)
     img.alpha_composite(hfade(W, H, (0, 56, 150), 235, 40, 0.38, 0.8))
-    ov = Image.new("RGBA", (W, H)); od = ImageDraw.Draw(ov)
-    od.ellipse((620, 60, 1180, 620), outline=(255, 255, 255, 50), width=2)
-    od.ellipse((700, 140, 1100, 540), outline=(255, 255, 255, 35), width=2)
-    img.alpha_composite(ov)
     d = ImageDraw.Draw(img)
     kicker(d, M, M, WHITE)
     y = title(d, M, 112, 580, spec, WHITE, (225, 236, 250), 54)
