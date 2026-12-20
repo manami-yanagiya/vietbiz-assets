@@ -17,5 +17,15 @@
  "registration_url": "https://us06web.zoom.us/webinar/register/WN_dN7_W_pgQNCLHtrhOvyymw",
  "topic": "ベトナム電力グループ（EVN）と2030年の電力市場 ― 送配電・蓄電に日系企業はどう参入するか",
  "start_time": "2027-02-02T06:00:00Z",
- "updated_at": "2026-12-10T01:24:19+00:00"
+ "updated_at": "2026-12-20T23:51:14+00:00",
+ "updated_fields": [
+  "agenda",
+  "duration",
+  "topic"
+ ],
+ "now": {
+  "topic": "ベトナム電力グループ（EVN）と2030年の電力市場 ― 送配電・蓄電に日系企業はどう参入するか",
+  "start_time": "2027-02-02T06:00:00Z",
+  "duration": 45
+ }
 }

@@ -17,5 +17,15 @@
  "registration_url": "https://us06web.zoom.us/webinar/register/WN_itYURaJEQ92UoIEV7aJWYw",
  "topic": "ベトナムのインフラ投資で鋼材需要はどう変わるか ― 高付加価値品・製造設備の商機",
  "start_time": "2027-02-16T06:00:00Z",
- "updated_at": "2026-12-10T01:24:22+00:00"
+ "updated_at": "2026-12-20T23:51:15+00:00",
+ "updated_fields": [
+  "agenda",
+  "duration",
+  "topic"
+ ],
+ "now": {
+  "topic": "ベトナムのインフラ投資で鋼材需要はどう変わるか ― 高付加価値品・製造設備の商機",
+  "start_time": "2027-02-16T06:00:00Z",
+  "duration": 45
+ }
 }

@@ -17,5 +17,15 @@
  "registration_url": "https://us06web.zoom.us/webinar/register/WN_s9yCRlPqTquli99c0gEzIQ",
  "topic": "ビングループ徹底解剖 ― ビンホームズとビンファストから読む成長戦略と協業機会",
  "start_time": "2027-01-27T06:00:00Z",
- "updated_at": "2026-12-10T01:24:28+00:00"
+ "updated_at": "2026-12-20T23:51:16+00:00",
+ "updated_fields": [
+  "agenda",
+  "duration",
+  "topic"
+ ],
+ "now": {
+  "topic": "ビングループ徹底解剖 ― 住宅・EVから鉄道・エネルギーまで、事業の全体像と日本企業の商機",
+  "start_time": "2027-01-27T06:00:00Z",
+  "duration": 45
+ }
 }

@@ -17,5 +17,15 @@
  "registration_url": "https://us06web.zoom.us/webinar/register/WN_Lj8FjThCScmztZH2EZ1vxA",
  "topic": "ベトナムの高速鉄道・都市鉄道はいつ商機になるのか ― 日系企業の関わり方と提案の始め方",
  "start_time": "2027-01-20T06:00:00Z",
- "updated_at": "2026-12-10T01:10:23+00:00"
+ "updated_at": "2026-12-20T23:51:15+00:00",
+ "updated_fields": [
+  "agenda",
+  "duration",
+  "topic"
+ ],
+ "now": {
+  "topic": "ベトナムの高速鉄道・都市鉄道はいつ商機になるのか ― 日系企業の関わり方と提案の始め方",
+  "start_time": "2027-01-20T06:00:00Z",
+  "duration": 45
+ }
 }
