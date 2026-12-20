@@ -1,1 +1,2 @@
 - care_wheelchair_garden_raj_tuladhar.jpg — Photo by Raj Tuladhar on Unsplash (https://unsplash.com/@reazonsraj) / 2027-01-14 介護の回バナー
+- edu_vocational_workshop_septian_setiawan.jpg — Photo by Septian setiawan on Unsplash (https://unsplash.com/@septian_s09) / 2027-02-12 教育の回バナー
