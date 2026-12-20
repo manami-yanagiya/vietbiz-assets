@@ -197,7 +197,19 @@ def main():
         if os.path.exists(out) and not spec.get("force"):
             continue
         try:
-            if spec.get("repair_webinar_id"):
+            if spec.get("update_webinar_id"):
+                # 既存ウェビナーの名前・時間・説明文だけを更新する（設定や登録者には触れない）
+                r = json.load(open(out, encoding="utf-8")) if os.path.exists(out) else {"slug": spec["slug"]}
+                wid = str(spec["update_webinar_id"])
+                body = {k: spec[k] for k in ("topic", "duration", "agenda") if k in spec}
+                if "agenda" in body: body["agenda"] = body["agenda"][:2000]
+                z.call("PATCH", f"/webinars/{wid}", body)
+                w = z.call("GET", f"/webinars/{wid}")
+                r["updated_fields"] = sorted(body)
+                r["now"] = {"topic": w.get("topic"), "start_time": w.get("start_time"), "duration": w.get("duration")}
+                spec_done = dict(spec); spec_done.pop("update_webinar_id"); spec_done.pop("force", None)
+                json.dump(spec_done, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            elif spec.get("repair_webinar_id"):
                 r = json.load(open(out, encoding="utf-8")) if os.path.exists(out) else {"slug": spec["slug"]}
                 wid = str(spec["repair_webinar_id"]); src = str(spec["copy_from_id"])
                 r["not_copied"] = [x for x in r.get("not_copied", []) if not x.startswith("登録フォームの質問")]
