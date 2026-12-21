@@ -82,15 +82,15 @@
     },
     {
       "title": "ベトナムの健康食品・サプリメント市場",
-      "status": null,
-      "post_id": null,
-      "date": null
+      "status": "draft",
+      "post_id": 87611,
+      "date": "2026-12-21"
     },
     {
       "title": "ベトナムの自動車・二輪部品市場",
-      "status": null,
-      "post_id": null,
-      "date": null
+      "status": "draft",
+      "post_id": 87612,
+      "date": "2026-12-21"
     },
     {
       "title": "ベトナムの水処理・上下水道市場",
@@ -241,6 +241,12 @@
       "title": "ベトナム法人税の政令441号｜ハイテク優遇10%・25年に拡充",
       "post_id": 87397,
       "source_url": "https://baochinhphu.vn/chi-dao-dieu-hanh-cua-chinh-phu-thu-tuong-chinh-phu-ngay-16-12-2026-1-102261216200709816.htm"
+    },
+    {
+      "date": "2026-12-21",
+      "title": "ロンタイン空港の開業延期へ｜2027年10月案と日系の備え",
+      "post_id": 87610,
+      "source_url": "https://thanhnien.vn/chinh-thuc-bao-cao-chinh-phu-viec-lui-khai-thac-san-bay-long-thanh-gan-1-nam-185261218164124297.htm"
     }
   ]
 }
