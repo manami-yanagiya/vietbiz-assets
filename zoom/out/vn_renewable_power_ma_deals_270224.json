@@ -17,5 +17,17 @@
  "registration_url": "https://us06web.zoom.us/webinar/register/WN_tKaPTWEUS2ixUpvcMN5uEQ",
  "topic": "ベトナム再エネ・電力M&A案件のご紹介 ― 発電所から電力設備メーカーまで、公開可能な出資・買収案件を解説",
  "start_time": "2027-02-24T06:00:00Z",
- "updated_at": "2026-12-10T01:24:23+00:00"
+ "updated_at": "2026-12-21T00:29:06+00:00",
+ "updated_fields": [
+  "agenda",
+  "duration",
+  "start_time",
+  "timezone",
+  "topic"
+ ],
+ "now": {
+  "topic": "ベトナム再エネ・電力M&A案件のご紹介 ― 発電所から電力設備メーカーまで、公開可能な出資・買収案件を解説",
+  "start_time": "2027-02-26T06:00:00Z",
+  "duration": 30
+ }
 }
