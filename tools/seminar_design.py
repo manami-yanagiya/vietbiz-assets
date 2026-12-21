@@ -142,7 +142,12 @@ def speaker_left(d, x, y, spec, c, c2, accent):
     y = max(y, 300)
     d.text((x, y), "講演者", font=jf(17, "bold"), fill=accent)
     d.text((x, y + 26), sp["name"], font=jf(30, "black"), fill=c)
-    d.text((x, y + 70), f'{sp["org"]}　{sp["role"]}', font=jf(17, "med"), fill=c2)
+    t = f'{sp["org"]}　{sp["role"]}'
+    if d.textlength(t, font=jf(17, "med")) <= 430:
+        d.text((x, y + 70), t, font=jf(17, "med"), fill=c2)
+    else:  # 肩書きが長い場合は会社名と肩書きを2行に分ける（人物写真にかからないように）
+        d.text((x, y + 68), sp["org"], font=jf(16, "med"), fill=c2)
+        d.text((x, y + 92), sp["role"], font=fit(d, sp["role"], 430, 16, "med", 12), fill=c2)
 
 
 def kicker(d, x, y, c, text="ONLINE SEMINAR", size=20, sp=4):
