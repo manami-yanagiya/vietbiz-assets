@@ -94,15 +94,15 @@
     },
     {
       "title": "ベトナムの水処理・上下水道市場",
-      "status": null,
-      "post_id": null,
-      "date": null
+      "status": "draft",
+      "post_id": 87650,
+      "date": "2026-12-22"
     },
     {
       "title": "ベトナムの廃棄物処理・リサイクル市場",
-      "status": null,
-      "post_id": null,
-      "date": null
+      "status": "draft",
+      "post_id": 87651,
+      "date": "2026-12-22"
     },
     {
       "title": "ベトナムの冷凍・コールドチェーン物流",
@@ -247,6 +247,12 @@
       "title": "ロンタイン空港の開業延期へ｜2027年10月案と日系の備え",
       "post_id": 87610,
       "source_url": "https://thanhnien.vn/chinh-thuc-bao-cao-chinh-phu-viec-lui-khai-thac-san-bay-long-thanh-gan-1-nam-185261218164124297.htm"
+    },
+    {
+      "date": "2026-12-22",
+      "title": "ベトナム貿易1.25兆ドル｜2027年は輸出15%増が目標",
+      "post_id": 87652,
+      "source_url": "https://vneconomy.vn/thu-tuong-nganh-cong-thuong-phai-tu-chu-nang-luong-san-xuat-thi-truong-de-tang-truong-hai-con-so.htm"
     }
   ]
 }
