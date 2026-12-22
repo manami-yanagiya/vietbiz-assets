@@ -73,7 +73,7 @@
 | プレビューURL | `https://vietbiz.jp/?post_type=seminar&p=<ページID>&preview=true` | ログインが必要 |
 | Zoom管理画面 | https://us06web.zoom.us/webinar/<ウェビナーID> | 主催アカウント（社内で管理） |
 | Zoom登録ページ | `https://us06web.zoom.us/webinar/register/WN_…` | ページの申込ボタンの行き先 |
-| GitHub | 公開リポジトリ `mhhatakoshi-sys/vietbiz-assets`（移管予定） | バナー生成ツール・Zoom自動化・画像置き場 |
+| GitHub | 公開リポジトリ `manami-yanagiya/vietbiz-assets`（2026-12-22 に柳谷さんへ移管） | バナー生成ツール・Zoom自動化・画像置き場 |
 | Zoom APIアプリ | Zoom Marketplace「VietBiz Webinar Automation」（Server-to-Server OAuth） | GitHub Secrets：`ZOOM_ACCOUNT_ID` `ZOOM_CLIENT_ID` `ZOOM_CLIENT_SECRET` `ZOOM_HOST_EMAIL` |
 | WordPress連携 | WPVibe（波多腰アカウント、無料：24時間で100回） | 画像の取り込みに使用。移管が必要 |
 
