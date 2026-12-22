@@ -1,5 +1,9 @@
 # vietbiz-assets
 
+> **引継ぎ（2026年12月）**：セミナーページ・Zoomウェビナー・サムネイル作業の手順は [`docs/HANDOVER_seminar.md`](docs/HANDOVER_seminar.md)、AI向けの作業手順は [`skills/vietbiz-seminar-pages/SKILL.md`](skills/vietbiz-seminar-pages/SKILL.md) を参照。
+> このリポジトリは公開です。顧客名・社外秘情報・パスワード・APIキーは置かないこと（Zoomの認証情報は GitHub Secrets のみ）。
+
+
 - リポジトリ：`mhhatakoshi-sys/vietbiz-assets`（移管したら、ここを新しい OWNER/vietbiz-assets に書き換える）
 - 記事作成の手順は Claude のスキル `vietbiz-daily-articles` にある（このリポジトリには置かない）
 
