@@ -1,0 +1,12 @@
+{
+ "slug": "vn_waste_recycling_wte_20261222",
+ "photo_url": "https://images.unsplash.com/photo-1613792962823-946490e6fbd7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1600",
+ "focus_y": 0.5,
+ "line1": "生活ごみの\n埋立率",
+ "line2": "分別義務化と発電の採算",
+ "icon": "factory",
+ "credit": "Photo by Nareeta Martin on Unsplash",
+ "layout": "bignum",
+ "theme": "green",
+ "big": "76%"
+}
