@@ -5,6 +5,7 @@
   "line1": "人生にあと何回",
   "line2": "10年があるのか",
   "icon": "chart",
-  "layout": "gradient",
-  "credit": "Photo by Peter Nguyen on Unsplash"
+  "layout": "band",
+  "credit": "Photo by Peter Nguyen on Unsplash",
+  "force": true
 }

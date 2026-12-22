@@ -2,10 +2,10 @@
   "slug": "vn_business_partner_growth_20261221",
   "photo_url": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1600",
   "focus_y": 0.48,
-  "line1": "ベトナムで\n採用すべきは",
+  "line1": "ベトナムで採用すべきは",
   "line2": "人材だけではない",
   "icon": "people",
-  "layout": "panel",
+  "layout": "band",
   "credit": "Photo by Scott Graham on Unsplash",
   "force": true
 }
